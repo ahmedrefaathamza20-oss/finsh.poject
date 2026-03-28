@@ -19,7 +19,7 @@
                 <img src="assets/img/Vector-home-page.png" alt="">
                 <span>الصفجه الرائسية</span>
             </a>
-            <a href="meeting-1.html">
+            <a href="user-type.html">
                     <img src="assets/img/Vector-meeting.png" alt="">
 
                     <span>اجتماع</span>
@@ -50,21 +50,21 @@
 
                     <!-- عملت ليها mainلوحدها عشان هي غير التانين -->
                  <div class="main-rtos">
-                    <div class="main-rtos-video">
-                        
-                        <img src="assets/img/background-video.png" alt="">
+                   <div class="main-rtos-video">
+                    <video id="camVideo" autoplay playsinline muted></video>
                     </div>
-                    <div class="main-rtos-translation">
-                        <div class="main-rtos-translation-show-tran">
-                             <p>الكلام المترجم ...... <p>
-                             <img src="assets/img/translation-show-tran.png" alt="">
-                            
-                        </div>
-                        <div class="main-rtos-translation-avtar">
-                            <img src="assets/img/avtar.png" alt="">
-                        </div>
 
-                    </div>
+                <div class="main-rtos-translation">
+                <div class="main-rtos-translation-show-tran">
+                    <p id="translatedText">الكلام المترجم ......</p>
+                    <button id="speakBtn" type="button" class="speak-btn">استماع</button>
+                </div>
+
+                <div class="main-rtos-translation-avtar">
+                    <img src="assets/img/avtar.png" alt="">
+                </div>
+                </div>
                  </div>
-    </div>
+            </div>
+            <script src="assets/js/Referring to the speech.js"></script>
 </body>

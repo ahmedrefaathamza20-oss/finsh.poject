@@ -27,7 +27,7 @@
                 <img src="assets/img/Vector-home-page.png" alt="">
                 <span>الصفجه الرائسية</span>
             </a>
-            <a href="meeting-1.html">
+            <a href="user-type.html">
                     <img src="assets/img/Vector-meeting.png" alt="">
 
                     <span>اجتماع</span>
@@ -57,7 +57,9 @@
             </div>
                 <div class="main-new">
                         <div class="main-new-header">
-                    <button id="button1"><span>عودة ></span></button>
+                    <div class="back-btn">
+                    <button id="button1">عودة ></button>
+                </div>
                     <h3> اعدادات المقابلة</h3>
                      <a href="">
 
@@ -129,7 +131,7 @@
                    
                 <div class="main-user-type-radio">
                 <div class="normal">
-                    <input type="radio" id="normal" name="user">
+                    <input type="radio" id="normal" name="user" value="normal">
                 <label for="normal" class="main-user-type-radio-circle">
 
                     
@@ -141,7 +143,7 @@
                 </div>
 
                 <div class="som">
-                    <input type="radio" id="deaf" name="user">
+                 <input type="radio" id="deaf" name="user" value="deaf">
                 <label for="deaf" class="main-user-type-radio-circle">
 
                    
@@ -153,8 +155,12 @@
                 </div>
                 </div>
                 </div>
+                            <!-- <div class="room-box">
+            <label for="roomInput">كود الغرفة:</label>
+            <input id="roomInput" type="text" placeholder="مثال: abc123">
+            </div> -->
                 <div class="main-buottm">
-                    <button>بدأ الاجتماع </button>
+                   <button id="startMeetingBtn" type="button">بدأ الاجتماع</button>
                      <a href="">
 
 
@@ -164,13 +170,13 @@
                         
                      </a>
                 </div>
-                <div class="avtar">
+                <!-- <div class="avtar">
                             <img src="assets/img/avtar.png" alt="">
                    
-                </div>
+                </div> -->
                
         </div>
       </div>
-      
+      <script src="assets/js/user-type.js"></script>
 </body>
 </html>

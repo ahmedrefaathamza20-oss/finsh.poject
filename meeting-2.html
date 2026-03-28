@@ -19,7 +19,7 @@
                 <img src="assets/img/Vector-home-page.png" alt="">
                 <span>الصفجه الرائسية</span>
             </a>
-            <a href="meeting-1.html">
+            <a href="user-type.html">
                     <img src="assets/img/Vector-meeting.png" alt="">
 
                     <span>اجتماع</span>
@@ -63,8 +63,7 @@
                         
                      </a> 
                      <div class="section-end-btn">
-                        <button class="ending-but"><span>انهاء</span></button>
-                    </div>
+                <button id="endBtnTop" class="ending-but"><span>انهاء</span></button>                           </div>
             </div>
 
             
@@ -72,39 +71,34 @@
 
 <!-- Upload Section -->
 <section class="upload-section">
-    <div class="card">
-        <span ><img src="assets/img/camira-black.png" alt=""></span>
-        <p>الشخص الآخر</p>
-    </div>
+  <!-- Remote (هيشتغل لاحقًا مع WebRTC) -->
+  <div class="card video-card" id="remoteCard">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <!-- <div class="card-label">
+      <img src="assets/img/camira-black.png" alt="">
+      <p>الصم والبكم</p>
+    </div> -->
+  </div>
 
-    <div class="card">
-        <span ><img src="assets/img/camira-black.png" alt=""></span>
-        <p>الصم والبكم</p>
-    </div>
+  <!-- Local (الكاميرا هتفتح هنا) -->
+  <div class="card video-card" id="localCard">
+    <video id="localVideo" autoplay playsinline muted></video>
+    <!-- <div class="card-label">
+      <img src="assets/img/camira-black.png" alt="">
+      <p>الشخص الآخر</p>
+    </div> -->
+  </div>
 </section>
 
-<!-- Avatar -->
-<section class="avatar-container">
-    <div class="avatar-circle">
-        <img src="assets/img/avtar.png" alt="avatar">
-    </div>
-    <div class="show-tran">
-        <div class="show-tran-text">
-            <p>الترجمه من لغة الاشاره الى كلام .......</p>
-            <img src="assets/img/sound-wite.png" alt="">
-        </div>
-    </div>
-</section>
-
-<!-- Bottom Navigation -->
 <nav class="bottom-nav">
-    <span></span>
-    <span>📷</span>
-    <span>❤️</span>
-    <span>👥</span>
-    <span>🔄</span>
-    <span>🔤</span>
-    <span>💬</span>
+  <button id="btnChat" class="nav-btn" type="button">💬</button>
+  <button id="btnCaptions" class="nav-btn" type="button">🔤</button>
+  <button id="btnSwitch" class="nav-btn" type="button">🔄</button>
+
+  <button id="btnEndBottom" class="nav-btn danger" type="button">⛔</button>
+
+  <button id="btnCam" class="nav-btn" type="button">📷</button>
+  <button id="btnMic" class="nav-btn" type="button">🎤</button>
 </nav>
 
         </div>  

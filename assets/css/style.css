@@ -1103,51 +1103,55 @@ overflow: hidden;
   position: relative;
 }
 /* الهيدر */
- .main-new-header{
-    width: 100%;
-    display: flex;
-    direction: ltr;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    
-
- }
-
- .main-new-header img{
-    width: 1.2em;
-    height: 1.2em;
- }
-.main-new-header button{
-
-    position: absolute;
-    left: 0;
-    width: 120px;
-    height: 40px;
-    border-radius: 8px;
-    background-color: #00000050;
-    border: 0 solid rgba(0, 0, 0, 0);
-    direction: rtl;
-    color: white;
-    
-    
- }
- .section-end-btn{
-    position: absolute;
-    right: 120px;
-    top: 15px;
- }
- .section-end-btn button{
- 
-    background-color: red;
+.main-new-header{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  direction: ltr;          /* عشان عودة تفضل شمال والأيقونات يمين */
+  padding: 10px 16px;
 }
 
- .main-new-header a{
-    position: absolute;
-    right: 0px;
-    top: 10px;
+.back-btn button{
+  width: 120px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #00000050;
+  border: 0;
+  color: white;
+  direction: rtl;
 }
-    
+
+.title{
+  flex: 1;
+  text-align: center;
+}
+
+.right-tools{
+  display: flex;
+  align-items: center;
+  gap: 12px;               /* المسافة بين زر انهاء والأيقونات */
+}
+
+.ending-but{
+  background-color: red;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  height: 40px;
+  padding: 0 18px;
+}
+
+.meeting-icon{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.main-new-header img{
+  width: 1.2em;
+  height: 1.2em;
+}
  .meeting-icon{
     position: absolute;
     right: 125px;
@@ -1423,7 +1427,19 @@ input:checked + .slider:before {
 }
 
  
-    
+    /* .room-box{
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.room-box input{
+  flex: 1;
+  height: 32px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  padding: 0 10px;
+} */
 
 
 
@@ -1437,69 +1453,105 @@ input:checked + .slider:before {
 
 
 
-/* ===== Upload Cards ===== */
-.upload-section {
-    display: flex;
-    gap: 20px;
-    padding: 25px;
+:root{
+  --sideW: 150px;   /* عرض السايدبار الحقيقي عندك */
+  --navH: 90px;     /* ارتفاع تقريبي للـ bottom nav */
 }
 
-.card {
-    flex: 1;
-    height: 180px;
-    
-     background-image:url(../img/ba-wandb.png) ;
-     background-position: center center;
-     background-size: cover;
-     background-repeat: no-repeat;
-     background-attachment: local;
-    border-radius: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-.card span img{
-    width: 66.5px;
-    height: 60px;
+/* عشان الـ fixed bottom-nav مايغطيش المحتوى */
+.main-new{
+  padding-bottom: calc(var(--navH) + 30px);
 }
 
+/* بدل flex خليه Grid عشان يفضلوا جنب بعض */
+.upload-section{
+  width: 100%;
+  box-sizing: border-box;
+  padding: 25px;
 
-/* ===== Avatar ===== */
-.avatar-container {
-    direction: ltr;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 40px 0 90px;
-    gap: 5px;
-}
-.avatar-circle img {
-    width: 175px;
-    height: 175px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-/* ===== Bottom Navigation ===== */
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left:0;
-    right: 120px;
-    margin: auto;
-    width: 65%;
-    background: #222;
-    padding: 12px 0;
-    display: flex;
-    justify-content: space-around;
-    border-radius: 20px;
+/* حجم ثابت/مرن للفيديوهات */
+.upload-section .video-card{
+  height: clamp(220px, 45vh, 420px);  /* جرّبها هتدي شكل زي Meet */
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  background: #000;
+  min-width: 0;
 }
 
-
-.bottom-nav span img {
-    width: 65px;
-    height: 65px;
+.video-card video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
+/* خليها badge صغيرة فوق الفيديو بدل شريط عريض تحت */
+.card-label{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: auto;
+  bottom: auto;
+
+  width: fit-content;
+  max-width: calc(100% - 24px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* صغّر الأيقونة */
+.card-label img{
+  width: 18px;
+  height: 18px;
+  filter: invert(1); /* يخلي الأيقونة بيضا على الخلفية السودة */
+}
+
+.card-label p{
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* bottom nav (متمركز في مساحة المحتوى مش تحت السايدبار) */
+.bottom-nav{
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: var(--sideW);
+  margin: 0 auto;
+
+  width: min(65%, 900px);
+  background: #222;
+  padding: 12px 0;
+
+  display: flex;
+  justify-content: space-around;
+
+  border-radius: 20px;
+  box-sizing: border-box;
+  z-index: 999;
+}
 
 
 
@@ -1536,7 +1588,7 @@ input:checked + .slider:before {
 
 
 /* صفحة اختيار نوع الترجمه */
-.containar{
+.choos-containar{
     margin-top: 20px;
     display: flex;
     flex-direction: column;
@@ -1545,6 +1597,7 @@ input:checked + .slider:before {
 }
     .row {
             display: flex;
+            
             justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
@@ -1617,9 +1670,12 @@ input:checked + .slider:before {
     align-items: center;
 
 }
-.main-rtos-video img{
-    width: 650px;
-    height: 300px;
+.main-rtos-video video{
+  width: 650px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #00000010;
 }
 .main-rtos-translation{
     display: flex;
@@ -1642,15 +1698,17 @@ input:checked + .slider:before {
     color: white;
     font-size: small;
 }
-.main-rtos-translation-show-tran img{
-    width: 85px;
-    height: 32px;
+
+.speak-btn{
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
     position: absolute;
-    bottom: 0;
-    left: 0;
-    padding-bottom: 15px;
-    padding-left: 5px;
-} 
+    bottom: 15px;
+    left: 15px;
+}
 .main-rtos-translation-avtar img{
     width: 175px;
     height: 175px;
@@ -1700,46 +1758,7 @@ input:checked + .slider:before {
     margin-bottom: 20px;
 
   }
-/* #avatar-container {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    overflow: hidden;  
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto; 
-}
 
-#loader {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  border: 6px solid #ddd;
-  border-top: 6px solid #6c5ce7;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
-}
-
-.hidden {
-  display: none;
-}
-
-@keyframes spin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-#statusMessage {
-  text-align: center;
-  font-weight: bold;
-  margin-top: 10px;
-  min-height: 24px;
-} */
  /* حاوية الأفاتار تحت البوكس */
 #avatar-wrapper {
   margin-top: 24px;
@@ -2368,7 +2387,7 @@ body{
   margin-bottom: 10px;
 }
 .row{
-  display:grid;
+  display:flex;
   grid-template-columns: 140px 1fr;
   padding: 10px 0;
   border-top: 1px solid #eee;

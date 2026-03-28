@@ -18,12 +18,12 @@
                 <img src="assets/img/part left.jpeg" alt="">
 
                 </div>
-                < <div class="sidenav-a">
+                 <div class="sidenav-a">
                 <a href="home-page.html">
                 <img src="assets/img/Vector-home-page.png" alt="">
                 <span>الصفجه الرائسية</span>
             </a>
-            <a href="meeting-1.html">
+            <a href="user-type.html">
                     <img src="assets/img/Vector-meeting.png" alt="">
 
                     <span>اجتماع</span>
@@ -52,54 +52,63 @@
             </div>
             </div>
         <div class="main-new">
-                  <div class="main-new-header">
-                            <div class="section back-btn">
-                                <button id="button1"><span>عودة ></span></button>
-                            </div>
-                             <div class="section title">
-                                <h3>Talkable</h3>
-                            </div>    
-                            <a href="" class="meeting-icon">
-                            <img src="assets/img/q-m.png" alt="">
-                            <img src="assets/img/hand.png" alt=""> 
-                            </a>
+             <div class="main-new-header">
+  <div class="back-btn">
+    <button id="button1">عودة ></button>
+  </div>
 
-                         <div class="section-end-btn">
-                        <button class="ending-but"><span>انهاء</span></button>
-                    </div>    
-                 </div>
+  <div class="title">
+    <h3>Talkable</h3>
+  </div>
+
+  <div class="right-tools">
+ <button id="endBtnTop" class="ending-but"><span>انهاء</span></button>
+
+    <a href="#" class="meeting-icon">
+      <img src="assets/img/q-m.png" alt="">
+      <img src="assets/img/hand.png" alt="">
+    </a>
+  </div>
+</div>
                  
                     
 
 <!-- Upload Section -->
 <section class="upload-section">
-    <div class="card">
-        <span ><img src="assets/img/camira-black.png" alt=""></span>
-        <p>الشخص الآخر</p>
-    </div>
+  <div class="card video-card" id="remoteCard">
+    <video id="remoteVideo" autoplay playsinline></video>
+    <!-- <div class="card-label">
+      <img src="assets/img/camira-black.png" alt="">
+      <p>الشخص الآخر</p>
+    </div> -->
+  </div>
 
-    <div class="card">
-        <span ><img src="assets/img/camira-black.png" alt=""></span>
-        <p>الصم والبكم</p>
-    </div>
+  <div class="card video-card" id="localCard">
+    <video id="localVideo" autoplay playsinline muted></video>
+    <!-- <div class="card-label">
+      <img src="assets/img/camira-black.png" alt="">
+      <p>الصم والبكم</p>
+    </div> -->
+  </div>
 </section>
 
 <!-- Avatar -->
-<section class="avatar-container">
+<!-- <section class="avatar-container">
     <div class="avatar-circle">
         <img src="assets/img/avtar.png" alt="avatar">
     </div>
-</section>
+</section> -->
 
 <!-- Bottom Navigation -->
 <nav class="bottom-nav">
-    <span></span>
-    <span>📷</span>
-    <span>❤️</span>
-    <span>👥</span>
-    <span>🔄</span>
-    <span>🔤</span>
-    <span>💬</span>
+  <button id="btnChat" class="nav-btn" type="button" aria-label="Chat">💬</button>
+  <button id="btnCaptions" class="nav-btn" type="button" aria-label="CC">🔤</button>
+  <button id="btnSwitch" class="nav-btn" type="button" aria-label="Switch">🔄</button>
+
+  <button id="btnEndBottom" class="nav-btn danger" type="button" aria-label="End">⛔</button>
+
+  <button id="btnCam" class="nav-btn" type="button" aria-label="Camera">📷</button>
+  <button id="btnMic" class="nav-btn" type="button" aria-label="Mic">🎤</button>
 </nav>
 
 
